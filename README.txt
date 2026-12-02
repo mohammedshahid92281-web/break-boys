@@ -17,8 +17,8 @@ assets/videos/    - the 7 die-cast frame videos
 ADMIN LOGIN (EDIT PRODUCTS)
 1. Open admin.html (or click "Admin Login" in the website footer).
 2. Default login:
-   Username: admin
-   Password: breakboys2004
+   Username: Shree Govinda R
+   Password: Govu@12345
 3. Once signed in, you can:
    - Add, edit, hide/show, or delete products
    - Change prices, MRP, sizes (S-XXL), categories, or upload product photos

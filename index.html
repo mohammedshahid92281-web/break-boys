@@ -840,7 +840,8 @@ const AUTH_KEY = "bb-admin-auth";
 const SESSION_KEY = "bb-admin-session";
 const PERSIST_KEY = "bb-admin-persist";
 const AUTH_SALT = "bb-salt-2004:";
-const DEFAULT_ADMIN_HASH = "f36eb78e0a0599a5dd2ac595abfce391cb1145404f1b63a43d25e073ca8bd570";
+const DEFAULT_ADMIN_USER = "Shree Govinda R";
+const DEFAULT_ADMIN_HASH = "36dc0348f687b0af6cd66d18046e7c3d53d4be4fef4ad753cdd83cd0cc9afcf9";
 
 /* ===== DEFAULT PRODUCTS ===== */
 const DEFAULT_PRODUCTS = [
@@ -963,7 +964,7 @@ function sha256(str) {
 function getAuthRecord() {
   const saved = store.get(AUTH_KEY, null);
   if (saved && saved.hash && saved.user) return saved;
-  return { user: "admin", hash: DEFAULT_ADMIN_HASH };
+  return { user: DEFAULT_ADMIN_USER, hash: DEFAULT_ADMIN_HASH };
 }
 
 function hashCredentials(username, password) {

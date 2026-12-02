@@ -428,7 +428,8 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;margin:0;lette
     window.SESSION_KEY = "bb-admin-session";
     window.PERSIST_KEY = "bb-admin-persist";
     window.AUTH_SALT = "bb-salt-2004:";
-    window.DEFAULT_ADMIN_HASH = "f36eb78e0a0599a5dd2ac595abfce391cb1145404f1b63a43d25e073ca8bd570";
+    window.DEFAULT_ADMIN_USER = "Shree Govinda R";
+    window.DEFAULT_ADMIN_HASH = "36dc0348f687b0af6cd66d18046e7c3d53d4be4fef4ad753cdd83cd0cc9afcf9";
     window.CATEGORY_OPTIONS = ["Clothes", "Jackets", "Keychains", "Die-cast frames"];
     window.REEL = [];
     window.CATS = [];
@@ -474,7 +475,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;margin:0;lette
       }
       return [...H].map(v => v.toString(16).padStart(8, "0")).join("");
     };
-    window.getAuthRecord = () => { const s = store.get(AUTH_KEY, null); return (s && s.hash && s.user) ? s : { user: "admin", hash: DEFAULT_ADMIN_HASH }; };
+    window.getAuthRecord = () => { const s = store.get(AUTH_KEY, null); return (s && s.hash && s.user) ? s : { user: DEFAULT_ADMIN_USER, hash: DEFAULT_ADMIN_HASH }; };
     window.hashCredentials = (u, p) => sha256(AUTH_SALT + u.trim().toLowerCase() + ":" + p);
     window.isAuthenticated = () => { const { hash } = getAuthRecord(); if (memSessionHash === hash) return true; try { if (sessionStorage.getItem(SESSION_KEY) === hash) return true; } catch (e) {} return store.get(PERSIST_KEY, "") === hash; };
     window.setAuthenticated = keep => { const { hash } = getAuthRecord(); memSessionHash = hash; try { sessionStorage.setItem(SESSION_KEY, hash); } catch (e) {} if (keep) store.set(PERSIST_KEY, hash); else store.remove(PERSIST_KEY); };
