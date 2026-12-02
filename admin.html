@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="assets/images/logo.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin Login | Break Boys Brotherhood</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Saira+Extra+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#ECE8E0; --surface:#FFFFFF; --surface-2:#E2DDD3; --text:#141414; --muted:#5E5A54; --line:#D2CCC1;
+  --oxide:#A63A26; --brand:#000000; --bone:#ECE6DA; --bone-dim:#A9A39A;
+  --garment:#161616; --garment-line:#3B3B3B;
+  --display:"Saira Extra Condensed", "Arial Narrow", "Roboto Condensed", Impact, sans-serif;
+  --body:"Barlow", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --page:#121212; --surface:#1C1C1C; --surface-2:#252525; --text:#ECE6DA; --muted:#A39E96; --line:#323232;
+    --oxide:#C4553E; --garment:#0B0B0B; --garment-line:#4A4A4A; color-scheme:dark;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:clip}
+body{background:var(--page);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100dvh;display:flex;flex-direction:column}
+img{max-width:100%;display:block}
+a{color:inherit;touch-action:manipulation}
+button,select,input{font:inherit;touch-action:manipulation}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--oxide);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;margin:0;letter-spacing:.01em}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+
+/* ---------- LOGIN SCREEN ---------- */
+.login-shell{
+  min-height:100dvh;display:grid;place-items:center;
+  padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px));
+  background:radial-gradient(circle at top,rgba(166,58,38,.22),transparent 58%),#090909;
+  color:var(--bone);
+}
+.login-card{
+  width:min(420px,100%);background:#141414;border:1px solid #2b2b2b;border-radius:6px;
+  padding:26px 22px;display:grid;gap:20px;box-shadow:0 22px 60px rgba(0,0,0,.55);
+}
+.login-brand{display:flex;align-items:center;gap:14px}
+.login-brand img{width:54px;height:54px;border-radius:50%;border:2px solid #2d2d2d;object-fit:cover;flex-shrink:0;background:#000}
+.login-brand h1{font-size:34px;text-transform:uppercase;color:var(--bone)}
+.login-brand p{margin:3px 0 0;color:var(--bone-dim);font-size:13.5px}
+.login-form{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-size:13.5px;font-weight:600;color:var(--bone-dim)}
+.admin-dash .field label,.modal-card .field label{color:var(--muted)}
+.field input,.field select{
+  width:100%;padding:12px;border-radius:3px;border:1px solid #333;background:#0b0b0b;
+  color:var(--bone);font:inherit;font-size:16px;-webkit-appearance:none;appearance:none;
+}
+.admin-dash .field input,.admin-dash .field select,.modal-card .field input,.modal-card .field select{
+  background:var(--surface-2);color:var(--text);border:1px solid var(--line);
+}
+.pw-wrap{position:relative;display:flex;align-items:center}
+.pw-wrap input{padding-right:70px}
+.pw-toggle{
+  position:absolute;right:8px;background:none;border:1px solid #3a3a3a;color:var(--bone-dim);
+  padding:5px 10px;border-radius:3px;font-size:12.5px;
+}
+.pw-toggle:hover{color:var(--bone);border-color:var(--bone-dim)}
+.check-row{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--bone-dim);cursor:pointer;min-height:24px}
+.admin-dash .check-row,.modal-card .check-row{color:var(--text)}
+.check-row input{width:18px;height:18px;accent-color:var(--oxide);flex-shrink:0}
+.login-err{background:rgba(166,58,38,.18);border:1px solid var(--oxide);color:#ffb9ad;padding:10px 12px;border-radius:3px;font-size:14px}
+.btn-primary{
+  background:var(--oxide);color:#fff;border:0;padding:13px 18px;border-radius:3px;
+  font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:.05em;text-transform:uppercase;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;width:100%;
+}
+.btn-primary:hover{filter:brightness(1.08)}
+.login-foot{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  font-size:14px;color:var(--bone-dim);border-top:1px solid #242424;padding-top:14px;
+}
+.login-foot a{color:var(--bone);text-decoration:none;font-weight:600}
+.login-foot a:hover{text-decoration:underline}
+
+/* ---------- ADMIN DASHBOARD ---------- */
+.admin-header{background:#000;color:var(--bone);border-bottom:1px solid #222;position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px)}
+.admin-hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;flex-wrap:wrap;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#111}
+.brand b{font-family:var(--display);font-size:22px;line-height:.9;font-weight:800;letter-spacing:.03em;display:block}
+.brand small{display:block;font-family:var(--display);font-size:12px;color:var(--bone-dim);letter-spacing:.22em;font-weight:600}
+.admin-actions-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn-top{background:none;border:1px solid #3c3c3c;color:var(--bone);padding:8px 12px;border-radius:3px;font-size:13.5px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn-top:hover{border-color:var(--bone)}
+.btn-top.danger:hover{border-color:var(--oxide);color:#ff9d8c}
+
+.admin-main{padding:24px 0 calc(56px + env(safe-area-inset-bottom,0px));flex:1}
+.shead{margin-bottom:18px}
+.shead h2{font-size:clamp(34px,5vw,50px);text-transform:uppercase}
+.shead p{margin:6px 0 0;color:var(--muted)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.stat-box{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:14px 16px}
+.stat-box span{font-size:13px;color:var(--muted);display:block}
+.stat-box b{font-family:var(--display);font-size:34px;line-height:1.1;margin-top:4px;display:block}
+
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px;background:var(--surface);border:1px solid var(--line);padding:12px;border-radius:4px}
+.toolbar-left{display:flex;gap:10px;flex:1;min-width:220px;flex-wrap:wrap}
+.toolbar-left input,.toolbar-left select{background:var(--surface-2);color:var(--text);border:1px solid var(--line);padding:10px 12px;border-radius:3px;font:inherit;font-size:16px}
+.toolbar-left input{flex:1;min-width:160px}
+.toolbar-right{display:flex;gap:8px;flex-wrap:wrap}
+.btn-sm{background:var(--text);color:var(--page);border:0;padding:10px 14px;border-radius:3px;font-weight:600;font-size:14px}
+.btn-sm:hover{opacity:.88}
+.btn-sm.oxide{background:var(--oxide);color:#fff}
+.btn-sm.outline{background:none;color:var(--text);border:1px solid var(--line)}
+.btn-sm.outline:hover{border-color:var(--text)}
+
+.prod-list{display:grid;gap:12px}
+.prod-row{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:14px;display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center}
+.prod-row.is-hidden{opacity:.62}
+.prod-thumb{width:72px;height:72px;background:var(--surface-2);border-radius:3px;overflow:hidden;display:grid;place-items:center}
+.prod-thumb img{width:100%;height:100%;object-fit:cover}
+.prod-thumb .gart{width:88%}
+.prod-meta{display:grid;gap:4px;min-width:0}
+.prod-title-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.prod-title-line b{font-size:17px}
+.badge{font-size:12px;padding:2px 8px;border-radius:12px;border:1px solid var(--line);color:var(--muted)}
+.badge.ok{background:rgba(31,143,78,.14);border-color:#1F8F4E;color:#1F8F4E;font-weight:600}
+.badge.off-badge{background:rgba(166,58,38,.14);border-color:var(--oxide);color:var(--oxide);font-weight:600}
+.prod-sub{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.prod-sub strong{color:var(--text)}
+.prod-btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn-act{background:none;border:1px solid var(--line);color:var(--text);padding:8px 12px;border-radius:3px;font-size:13.5px;font-weight:500}
+.btn-act:hover{border-color:var(--text)}
+.btn-act.del{color:var(--oxide);border-color:rgba(166,58,38,.45)}
+.btn-act.del:hover{background:var(--oxide);color:#fff;border-color:var(--oxide)}
+.empty{padding:36px 20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:4px}
+
+/* ---------- GARMENT SVG + PREVIEW CARD ---------- */
+.gart{position:relative;width:78%;aspect-ratio:1}
+.gart svg{position:absolute;inset:0;width:100%;height:100%}
+.gart svg path{fill:var(--garment);stroke:var(--garment-line);stroke-width:1.6;stroke-linejoin:round}
+.gart svg .seam{fill:none;stroke:var(--garment-line);stroke-width:1.2;stroke-dasharray:3 3}
+.gart svg .zip{fill:none;stroke:#8a857c;stroke-width:2}
+.gart img{position:absolute;border-radius:50%;height:auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:3px;display:flex;flex-direction:column;position:relative}
+.card .pic{position:relative;aspect-ratio:1;background:var(--surface-2);overflow:hidden;display:grid;place-items:center;border-radius:3px 3px 0 0}
+.card .pic>img{width:100%;height:100%;object-fit:cover}
+.off{position:absolute;top:10px;left:10px;background:var(--oxide);color:#fff;font-size:12.5px;font-weight:600;padding:3px 8px;border-radius:2px;z-index:2}
+.card .info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .cat{font-size:13px;color:var(--muted)}
+.card h3{font-family:var(--body);font-weight:600;font-size:16.5px;line-height:1.3}
+.price{display:flex;gap:10px;align-items:baseline;margin-top:auto;padding-top:6px}
+.price b{font-size:20px;font-weight:600}
+.price s{color:var(--muted);font-size:14.5px}
+.row{display:flex;gap:8px;margin-top:8px}
+.row select{background:var(--surface);color:var(--text);border:1px solid var(--line);padding:0 8px;border-radius:2px;font:inherit;font-size:14px}
+.add{flex:1;background:var(--text);color:var(--page);border:0;padding:10px;border-radius:2px;font-weight:600;font-size:14.5px}
+
+/* ---------- MODALS ---------- */
+.modal-backdrop{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:16px}
+.modal-card{width:min(480px,100%);background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:6px;box-shadow:0 18px 48px rgba(0,0,0,.45);overflow:hidden;max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.modal-card.wide{width:min(760px,100%)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface);z-index:2}
+.modal-head h2{font-size:30px;text-transform:uppercase}
+.modal-close{background:none;border:0;color:var(--text);width:38px;height:38px;font-size:26px;line-height:1}
+.modal-body{padding:18px 20px;display:grid;gap:16px}
+.editor-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:start}
+.editor-fields{display:grid;gap:12px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.upload-box{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.upload-label{display:inline-flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--line);padding:9px 12px;border-radius:3px;font-size:13.5px;font-weight:600;cursor:pointer}
+.upload-label:hover{border-color:var(--text)}
+.preview-panel{background:var(--surface-2);border:1px solid var(--line);border-radius:4px;padding:14px;display:grid;gap:10px}
+.preview-panel>span{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.btn-secondary{background:none;color:var(--text);border:1px solid var(--line);padding:11px 18px;border-radius:3px;font-weight:600;font-size:14.5px}
+.btn-secondary:hover{border-color:var(--text)}
+.modal-foot-btns{display:flex;gap:10px;justify-content:flex-end;border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
+.modal-foot-btns .btn-primary{width:auto}
+
+.toast{visibility:hidden;position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:#000;color:var(--bone);padding:12px 20px;border-radius:3px;z-index:90;transition:transform .3s;font-size:15px;border:1px solid #333;max-width:90vw;text-align:center}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+
+@media (max-width:760px){
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .prod-row{grid-template-columns:60px 1fr;gap:12px}
+  .prod-thumb{width:60px;height:60px}
+  .prod-btns{grid-column:1/-1}
+  .editor-grid,.two-col{grid-template-columns:1fr}
+  .modal-foot-btns{flex-direction:column-reverse}
+  .modal-foot-btns .btn-primary,.modal-foot-btns .btn-secondary{width:100%}
+}
+</style>
+</head>
+<body class="admin-body">
+
+<!-- ADMIN LOGIN GATE -->
+<section class="login-shell" id="loginView" aria-label="Admin login">
+  <div class="login-card">
+    <div class="login-brand">
+      <img src="assets/images/logo.jpg" alt="Break Boys Brotherhood crest" data-crest>
+      <div>
+        <h1>Admin Login</h1>
+        <p>Break Boys Brotherhood · Store Manager</p>
+      </div>
+    </div>
+
+    <form class="login-form" id="loginForm" autocomplete="on">
+      <div class="field">
+        <label for="loginUser">Username</label>
+        <input id="loginUser" name="username" type="text" autocomplete="username" required placeholder="Enter admin username">
+      </div>
+      <div class="field">
+        <label for="loginPass">Password</label>
+        <div class="pw-wrap">
+          <input id="loginPass" name="password" type="password" autocomplete="current-password" required placeholder="Enter admin password">
+          <button type="button" class="pw-toggle" id="togglePw">Show</button>
+        </div>
+      </div>
+      <label class="check-row">
+        <input type="checkbox" id="keepSignedIn">
+        <span>Keep me signed in on this browser</span>
+      </label>
+      <div class="login-err" id="loginErr" hidden></div>
+      <button type="submit" class="btn-primary">Sign in to edit products</button>
+    </form>
+
+    <div class="login-foot">
+      <span>Authorized store admin only</span>
+      <a href="index.html#shop">← Back to store</a>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN PRODUCT DASHBOARD (shown only after authentication) -->
+<div class="admin-dash" id="adminView" hidden>
+  <header class="admin-header">
+    <div class="wrap admin-hrow">
+      <a class="brand" href="index.html#shop" aria-label="Break Boys Brotherhood store">
+        <img src="assets/images/logo.jpg" alt="" data-crest>
+        <span><b>BREAK BOYS</b><small>ADMIN PANEL</small></span>
+      </a>
+      <div class="admin-actions-top">
+        <a class="btn-top" href="index.html#shop">View Store</a>
+        <button type="button" class="btn-top" id="changeAuthBtn">Change Login</button>
+        <button type="button" class="btn-top danger" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="wrap">
+      <div class="shead">
+        <div>
+          <h2>Manage Products</h2>
+          <p>Add, edit, hide, or remove products. Changes apply to the store immediately.</p>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <input id="adminSearch" type="search" placeholder="Search products by name or category" aria-label="Search products">
+          <select id="adminCatFilter" aria-label="Filter by category">
+            <option value="all">All categories</option>
+          </select>
+        </div>
+        <div class="toolbar-right">
+          <button type="button" class="btn-sm oxide" id="addProdBtn">+ Add Product</button>
+          <button type="button" class="btn-sm outline" id="exportJsBtn">Export products.js</button>
+          <button type="button" class="btn-sm outline" id="resetBtn">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div class="prod-list" id="prodList"></div>
+    </div>
+  </main>
+</div>
+
+<!-- ADD / EDIT PRODUCT MODAL -->
+<div class="modal-backdrop" id="prodModal" role="dialog" aria-modal="true" aria-labelledby="prodModalTitle" hidden>
+  <div class="modal-card wide">
+    <div class="modal-head">
+      <h2 id="prodModalTitle">Edit Product</h2>
+      <button type="button" class="modal-close" id="closeProdModal" aria-label="Close">×</button>
+    </div>
+    <form class="modal-body" id="prodForm">
+      <input type="hidden" id="editId">
+      <div class="editor-grid">
+        <div class="editor-fields">
+          <div class="field">
+            <label for="pName">Product Name</label>
+            <input id="pName" type="text" required placeholder="e.g. Crest tee, black">
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label for="pCat">Category</label>
+              <select id="pCat">
+                <option value="Clothes">Clothes</option>
+                <option value="Jackets">Jackets</option>
+                <option value="Keychains">Keychains</option>
+                <option value="Die-cast frames">Die-cast frames</option>
+                <option value="__custom__">Other (custom)</option>
+              </select>
+            </div>
+            <div class="field" id="customCatWrap" hidden>
+              <label for="pCustomCat">Custom Category</label>
+              <input id="pCustomCat" type="text" placeholder="e.g. Helmets">
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label for="pPrice">Selling Price (₹)</label>
+              <input id="pPrice" type="number" min="1" step="1" required>
+            </div>
+            <div class="field">
+              <label for="pMrp">MRP / Old Price (₹)</label>
+              <input id="pMrp" type="number" min="1" step="1" required>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <label class="check-row"><input type="checkbox" id="pSizes"><span>Sizes S – XXL</span></label>
+            <label class="check-row"><input type="checkbox" id="pVisible" checked><span>Visible on store</span></label>
+          </div>
+
+          <div class="field">
+            <label for="pVisualMode">Product Visual</label>
+            <select id="pVisualMode">
+              <option value="img">Photo / Image URL or Upload</option>
+              <option value="tee">Crest Tee Artwork</option>
+              <option value="tee-big">Oversized Crest Tee Artwork</option>
+              <option value="hoodie">Hoodie Artwork</option>
+              <option value="jacket">Rider Jacket Artwork</option>
+              <option value="jacket-small">Bomber Jacket Artwork</option>
+              <option value="key">Crest Keychain Artwork</option>
+              <option value="key-alt">Crossed Wrench Keychain Artwork</option>
+            </select>
+          </div>
+
+          <div class="field" id="imgInputs">
+            <label for="pImg">Image Path or Data URL</label>
+            <input id="pImg" type="text" placeholder="assets/images/frame-ducati.jpg">
+            <div class="upload-box">
+              <label class="upload-label" for="pFile">Upload photo from device</label>
+              <input id="pFile" type="file" accept="image/*" hidden>
+              <button type="button" class="btn-act" id="clearImgBtn">Clear image</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-panel">
+          <span>Live Store Card Preview</span>
+          <div id="livePreview"></div>
+        </div>
+      </div>
+
+      <div class="modal-foot-btns">
+        <button type="button" class="btn-secondary" id="cancelProdBtn">Cancel</button>
+        <button type="submit" class="btn-primary">Save Product</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- CHANGE ADMIN CREDENTIALS MODAL -->
+<div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="authModalTitle">Change Admin Login</h2>
+      <button type="button" class="modal-close" id="closeAuthModal" aria-label="Close">×</button>
+    </div>
+    <form class="modal-body" id="authForm">
+      <div class="field">
+        <label for="curPass">Current Password</label>
+        <input id="curPass" type="password" required>
+      </div>
+      <div class="field">
+        <label for="newUser">New Username</label>
+        <input id="newUser" type="text" required>
+      </div>
+      <div class="field">
+        <label for="newPass">New Password (min 6 characters)</label>
+        <input id="newPass" type="password" minlength="6" required>
+      </div>
+      <div class="field">
+        <label for="confirmPass">Confirm New Password</label>
+        <input id="confirmPass" type="password" minlength="6" required>
+      </div>
+      <div class="login-err" id="authErr" hidden></div>
+      <div class="modal-foot-btns">
+        <button type="button" class="btn-secondary" id="cancelAuthBtn">Cancel</button>
+        <button type="submit" class="btn-primary">Update Login</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/products.js"></script>
+<script>
+(() => {
+  const CREST_SVG = "data:image/svg+xml," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
+    '<circle cx="60" cy="60" r="58" fill="#0d0d0d" stroke="#ECE6DA" stroke-width="3"/>' +
+    '<circle cx="60" cy="60" r="49" fill="none" stroke="#A63A26" stroke-width="2"/>' +
+    '<text x="60" y="54" text-anchor="middle" fill="#ECE6DA" font-family="Arial Narrow,sans-serif" font-weight="800" font-size="22">BREAK</text>' +
+    '<text x="60" y="76" text-anchor="middle" fill="#ECE6DA" font-family="Arial Narrow,sans-serif" font-weight="800" font-size="22">BOYS</text>' +
+    '<text x="60" y="94" text-anchor="middle" fill="#A9A39A" font-family="Arial,sans-serif" font-weight="700" font-size="9">EST. 2004</text>' +
+    '</svg>'
+  );
+  document.querySelectorAll("img[data-crest]").forEach(img => {
+    img.addEventListener("error", () => {
+      if (img.src !== CREST_SVG) img.src = CREST_SVG;
+    }, { once: true });
+    if (img.complete && img.naturalWidth === 0) img.src = CREST_SVG;
+  });
+
+  /* Fallback helpers when admin.html is opened standalone without js/products.js */
+  if (typeof window.getProducts !== "function") {
+    window.WA = "917975780160";
+    window.PRODUCTS_KEY = "bb-products";
+    window.AUTH_KEY = "bb-admin-auth";
+    window.SESSION_KEY = "bb-admin-session";
+    window.PERSIST_KEY = "bb-admin-persist";
+    window.AUTH_SALT = "bb-salt-2004:";
+    window.DEFAULT_ADMIN_HASH = "f36eb78e0a0599a5dd2ac595abfce391cb1145404f1b63a43d25e073ca8bd570";
+    window.CATEGORY_OPTIONS = ["Clothes", "Jackets", "Keychains", "Die-cast frames"];
+    window.REEL = [];
+    window.CATS = [];
+    window.DEFAULT_PRODUCTS = [
+      { id: "tee-crest", cat: "Clothes", name: "Crest tee, black", price: 699, mrp: 999, art: "tee", sizes: 1 },
+      { id: "tee-over", cat: "Clothes", name: "Skull & wrench oversized tee", price: 849, mrp: 1199, art: "tee", sizes: 1, big: 1 },
+      { id: "hood", cat: "Clothes", name: "Brotherhood hoodie", price: 1499, mrp: 1999, art: "hoodie", sizes: 1 },
+      { id: "jkt-rider", cat: "Jackets", name: "Rider jacket with back crest", price: 2999, mrp: 3999, art: "jacket", sizes: 1 },
+      { id: "jkt-bomber", cat: "Jackets", name: "Brotherhood bomber jacket", price: 2499, mrp: 3299, art: "jacket", sizes: 1, small: 1 },
+      { id: "key-crest", cat: "Keychains", name: "Crest metal keychain", price: 199, mrp: 299, art: "key" },
+      { id: "key-wrench", cat: "Keychains", name: "Crossed wrench keychain", price: 249, mrp: 349, art: "key", alt: 1 }
+    ];
+    const memStore = {};
+    let memSessionHash = "";
+    window.store = {
+      get(k, d) { try { const v = localStorage.getItem(k); if (v !== null) return JSON.parse(v); } catch (e) {} return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : d; },
+      set(k, v) { memStore[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} return true; },
+      remove(k) { delete memStore[k]; try { localStorage.removeItem(k); } catch (e) {} }
+    };
+    window.rs = n => "₹" + Number(n || 0).toLocaleString("en-IN");
+    window.esc = v => String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+    window.getProducts = () => { const s = store.get(PRODUCTS_KEY, null); return Array.isArray(s) ? s : DEFAULT_PRODUCTS.map(p => ({ ...p })); };
+    window.saveProducts = list => store.set(PRODUCTS_KEY, list);
+    window.resetProducts = () => { store.remove(PRODUCTS_KEY); return DEFAULT_PRODUCTS.map(p => ({ ...p })); };
+    window.art = () => `<img src="${CREST_SVG}" alt="" style="width:60%;margin:auto">`;
+    window.pic = p => p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}">` : art(p.art, p);
+    window.sha256 = function sha256(str) {
+      const bytes = new TextEncoder().encode(str);
+      const K = new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+      const H = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+      const bitLen = bytes.length * 8, paddedLen = Math.ceil((bytes.length + 9) / 64) * 64, padded = new Uint8Array(paddedLen);
+      padded.set(bytes); padded[bytes.length] = 0x80;
+      const view = new DataView(padded.buffer);
+      view.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+      view.setUint32(paddedLen - 4, bitLen >>> 0, false);
+      const W = new Uint32Array(64), rotr = (x, n) => (x >>> n) | (x << (32 - n));
+      for (let i = 0; i < paddedLen; i += 64) {
+        for (let t = 0; t < 16; t++) W[t] = view.getUint32(i + t * 4, false);
+        for (let t = 16; t < 64; t++) { const s0 = rotr(W[t-15],7)^rotr(W[t-15],18)^(W[t-15]>>>3), s1 = rotr(W[t-2],17)^rotr(W[t-2],19)^(W[t-2]>>>10); W[t]=(W[t-16]+s0+W[t-7]+s1)>>>0; }
+        let [a,b,c,d,e,f,g,h] = H;
+        for (let t = 0; t < 64; t++) { const S1=rotr(e,6)^rotr(e,11)^rotr(e,25), ch=(e&f)^(~e&g), t1=(h+S1+ch+K[t]+W[t])>>>0, S0=rotr(a,2)^rotr(a,13)^rotr(a,22), maj=(a&b)^(a&c)^(b&c), t2=(S0+maj)>>>0; h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0; }
+        H[0]=(H[0]+a)>>>0;H[1]=(H[1]+b)>>>0;H[2]=(H[2]+c)>>>0;H[3]=(H[3]+d)>>>0;H[4]=(H[4]+e)>>>0;H[5]=(H[5]+f)>>>0;H[6]=(H[6]+g)>>>0;H[7]=(H[7]+h)>>>0;
+      }
+      return [...H].map(v => v.toString(16).padStart(8, "0")).join("");
+    };
+    window.getAuthRecord = () => { const s = store.get(AUTH_KEY, null); return (s && s.hash && s.user) ? s : { user: "admin", hash: DEFAULT_ADMIN_HASH }; };
+    window.hashCredentials = (u, p) => sha256(AUTH_SALT + u.trim().toLowerCase() + ":" + p);
+    window.isAuthenticated = () => { const { hash } = getAuthRecord(); if (memSessionHash === hash) return true; try { if (sessionStorage.getItem(SESSION_KEY) === hash) return true; } catch (e) {} return store.get(PERSIST_KEY, "") === hash; };
+    window.setAuthenticated = keep => { const { hash } = getAuthRecord(); memSessionHash = hash; try { sessionStorage.setItem(SESSION_KEY, hash); } catch (e) {} if (keep) store.set(PERSIST_KEY, hash); else store.remove(PERSIST_KEY); };
+    window.clearAuthentication = () => { memSessionHash = ""; try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {} store.remove(PERSIST_KEY); };
+  }
+
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+
+  let PRODUCTS = getProducts();
+
+  function syncView() {
+    const authed = isAuthenticated();
+    $("#loginView").hidden = authed;
+    $("#adminView").hidden = !authed;
+    if (authed) {
+      PRODUCTS = getProducts();
+      renderDashboard();
+    }
+  }
+
+  $("#togglePw").onclick = () => {
+    const input = $("#loginPass");
+    const show = input.type === "password";
+    input.type = show ? "text" : "password";
+    $("#togglePw").textContent = show ? "Hide" : "Show";
+  };
+
+  $("#loginForm").onsubmit = e => {
+    e.preventDefault();
+    const user = $("#loginUser").value.trim();
+    const pass = $("#loginPass").value;
+    const auth = getAuthRecord();
+    const errEl = $("#loginErr");
+
+    if (hashCredentials(user, pass) === auth.hash) {
+      errEl.hidden = true;
+      setAuthenticated($("#keepSignedIn").checked);
+      $("#loginPass").value = "";
+      syncView();
+      toast("Signed in as admin");
+    } else {
+      errEl.textContent = "Invalid username or password. Please try again.";
+      errEl.hidden = false;
+    }
+  };
+
+  $("#logoutBtn").onclick = () => {
+    clearAuthentication();
+    syncView();
+    toast("Signed out");
+  };
+
+  function renderStats() {
+    const total = PRODUCTS.length;
+    const visible = PRODUCTS.filter(p => !p.hidden).length;
+    const hidden = total - visible;
+    const cats = new Set(PRODUCTS.map(p => p.cat).filter(Boolean)).size;
+
+    $("#statsGrid").innerHTML = [
+      ["Total Products", total],
+      ["Visible on Store", visible],
+      ["Hidden Products", hidden],
+      ["Categories", cats]
+    ].map(([label, val]) => `<div class="stat-box"><span>${label}</span><b>${val}</b></div>`).join("");
+  }
+
+  function populateCategoryFilter() {
+    const sel = $("#adminCatFilter");
+    const current = sel.value || "all";
+    const cats = new Set([...CATEGORY_OPTIONS, ...PRODUCTS.map(p => p.cat).filter(Boolean)]);
+    sel.innerHTML = `<option value="all">All categories</option>` +
+      [...cats].map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+    if ([...cats, "all"].includes(current)) sel.value = current;
+  }
+
+  function renderProductList() {
+    const q = $("#adminSearch").value.trim().toLowerCase();
+    const cat = $("#adminCatFilter").value;
+
+    const filtered = PRODUCTS.filter(p => {
+      const matchesCat = cat === "all" || p.cat === cat;
+      const matchesQ = !q || (p.name + " " + p.cat + " " + p.id).toLowerCase().includes(q);
+      return matchesCat && matchesQ;
+    });
+
+    if (!filtered.length) {
+      $("#prodList").innerHTML = `<div class="empty"><p style="margin:0">No matching products found.</p></div>`;
+      return;
+    }
+
+    $("#prodList").innerHTML = filtered.map(p => {
+      const mrp = Number(p.mrp) || Number(p.price);
+      const off = mrp > p.price ? Math.round((1 - p.price / mrp) * 100) : 0;
+      return `<div class="prod-row ${p.hidden ? "is-hidden" : ""}">
+        <div class="prod-thumb">${pic(p)}</div>
+        <div class="prod-meta">
+          <div class="prod-title-line">
+            <b>${esc(p.name)}</b>
+            <span class="badge">${esc(p.cat)}</span>
+            <span class="badge ${p.hidden ? "off-badge" : "ok"}">${p.hidden ? "Hidden" : "Visible"}</span>
+          </div>
+          <div class="prod-sub">
+            <span>Price: <strong>${rs(p.price)}</strong></span>
+            <span>MRP: ${rs(mrp)}${off > 0 ? ` (${off}% off)` : ""}</span>
+            <span>${p.sizes ? "Sizes: S – XXL" : "One size"}</span>
+          </div>
+        </div>
+        <div class="prod-btns">
+          <button type="button" class="btn-act" data-edit="${esc(p.id)}">Edit</button>
+          <button type="button" class="btn-act" data-toggle="${esc(p.id)}">${p.hidden ? "Show" : "Hide"}</button>
+          <button type="button" class="btn-act del" data-del="${esc(p.id)}">Delete</button>
+        </div>
+      </div>`;
+    }).join("");
+
+    $$("[data-edit]").forEach(b => { b.onclick = () => openProductModal(b.dataset.edit); });
+    $$("[data-toggle]").forEach(b => { b.onclick = () => toggleProductVisibility(b.dataset.toggle); });
+    $$("[data-del]").forEach(b => { b.onclick = () => deleteProduct(b.dataset.del, b); });
+  }
+
+  function renderDashboard() {
+    renderStats();
+    populateCategoryFilter();
+    renderProductList();
+  }
+
+  $("#adminSearch").oninput = renderProductList;
+  $("#adminCatFilter").onchange = renderProductList;
+
+  function commitProducts(msg) {
+    if (!saveProducts(PRODUCTS)) {
+      toast("Storage full! Try using a smaller image.");
+      return false;
+    }
+    renderDashboard();
+    if (msg) toast(msg);
+    return true;
+  }
+
+  function toggleProductVisibility(id) {
+    const p = PRODUCTS.find(x => x.id === id);
+    if (!p) return;
+    p.hidden = !p.hidden;
+    commitProducts(p.hidden ? `${p.name} hidden from store` : `${p.name} visible on store`);
+  }
+
+  let pendingDeleteId = "";
+  let pendingDeleteTimer = null;
+  function deleteProduct(id, btn) {
+    const p = PRODUCTS.find(x => x.id === id);
+    if (!p) return;
+    if (pendingDeleteId !== id) {
+      pendingDeleteId = id;
+      if (btn) btn.textContent = "Confirm Delete?";
+      clearTimeout(pendingDeleteTimer);
+      pendingDeleteTimer = setTimeout(() => {
+        pendingDeleteId = "";
+        if (btn) btn.textContent = "Delete";
+      }, 3000);
+      return;
+    }
+    pendingDeleteId = "";
+    clearTimeout(pendingDeleteTimer);
+    PRODUCTS = PRODUCTS.filter(x => x.id !== id);
+    commitProducts("Product deleted");
+  }
+
+  function getVisualPresetFromProduct(p) {
+    if (p.img) return "img";
+    if (p.art === "tee" && p.big) return "tee-big";
+    if (p.art === "jacket" && p.small) return "jacket-small";
+    if (p.art === "key" && p.alt) return "key-alt";
+    return p.art || "tee";
+  }
+
+  function applyVisualPreset(obj, mode, imgVal) {
+    delete obj.img;
+    delete obj.art;
+    delete obj.big;
+    delete obj.small;
+    delete obj.alt;
+
+    if (mode === "img") {
+      obj.img = imgVal || "assets/images/logo.jpg";
+    } else if (mode === "tee-big") {
+      obj.art = "tee";
+      obj.big = 1;
+    } else if (mode === "jacket-small") {
+      obj.art = "jacket";
+      obj.small = 1;
+    } else if (mode === "key-alt") {
+      obj.art = "key";
+      obj.alt = 1;
+    } else {
+      obj.art = mode;
+    }
+    return obj;
+  }
+
+  function makeProductId(name) {
+    const base = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 24) || "item";
+    return `${base}-${Date.now().toString(36).slice(-4)}`;
+  }
+
+  function readModalProductDraft() {
+    const catSel = $("#pCat").value;
+    const cat = catSel === "__custom__" ? ($("#pCustomCat").value.trim() || "Clothes") : catSel;
+    const price = Math.max(1, parseInt($("#pPrice").value, 10) || 0);
+    const mrpRaw = Math.max(1, parseInt($("#pMrp").value, 10) || price);
+    const mrp = Math.max(price, mrpRaw);
+
+    const draft = {
+      id: $("#editId").value || makeProductId($("#pName").value || "item"),
+      cat,
+      name: $("#pName").value.trim() || "New product",
+      price,
+      mrp,
+      sizes: $("#pSizes").checked ? 1 : 0,
+      hidden: !$("#pVisible").checked
+    };
+
+    if (!draft.sizes) delete draft.sizes;
+    if (!draft.hidden) delete draft.hidden;
+    return applyVisualPreset(draft, $("#pVisualMode").value, $("#pImg").value.trim());
+  }
+
+  function updateModalUI() {
+    $("#customCatWrap").hidden = $("#pCat").value !== "__custom__";
+    $("#imgInputs").hidden = $("#pVisualMode").value !== "img";
+
+    const p = readModalProductDraft();
+    const off = p.mrp > p.price ? Math.round((1 - p.price / p.mrp) * 100) : 0;
+    $("#livePreview").innerHTML = `<article class="card">
+      <div class="pic">
+        ${off > 0 ? `<span class="off">${off}% off</span>` : ""}
+        ${pic(p)}
+      </div>
+      <div class="info">
+        <span class="cat">${esc(p.cat)}</span>
+        <h3>${esc(p.name)}</h3>
+        <div class="price"><b>${rs(p.price)}</b>${p.mrp > p.price ? `<s>${rs(p.mrp)}</s>` : ""}</div>
+        <div class="row">
+          ${p.sizes ? `<select disabled><option>M</option></select>` : ""}
+          <button type="button" class="add" disabled>Add to cart</button>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function openProductModal(id = null) {
+    const p = id ? PRODUCTS.find(x => x.id === id) : null;
+    $("#prodModalTitle").textContent = p ? "Edit Product" : "Add New Product";
+    $("#editId").value = p ? p.id : "";
+    $("#pName").value = p ? p.name : "";
+
+    if (p && CATEGORY_OPTIONS.includes(p.cat)) {
+      $("#pCat").value = p.cat;
+      $("#pCustomCat").value = "";
+    } else if (p) {
+      $("#pCat").value = "__custom__";
+      $("#pCustomCat").value = p.cat;
+    } else {
+      $("#pCat").value = "Clothes";
+      $("#pCustomCat").value = "";
+    }
+
+    $("#pPrice").value = p ? p.price : 699;
+    $("#pMrp").value = p ? (p.mrp || p.price) : 999;
+    $("#pSizes").checked = p ? Boolean(p.sizes) : true;
+    $("#pVisible").checked = p ? !p.hidden : true;
+
+    const mode = p ? getVisualPresetFromProduct(p) : "img";
+    $("#pVisualMode").value = mode;
+    $("#pImg").value = p && p.img ? p.img : "";
+
+    updateModalUI();
+    $("#prodModal").hidden = false;
+    $("#pName").focus();
+  }
+
+  function closeProductModal() {
+    $("#prodModal").hidden = true;
+  }
+
+  $("#addProdBtn").onclick = () => openProductModal(null);
+  $("#closeProdModal").onclick = $("#cancelProdBtn").onclick = closeProductModal;
+  $("#prodModal").onclick = e => { if (e.target === $("#prodModal")) closeProductModal(); };
+
+  ["#pName", "#pCat", "#pCustomCat", "#pPrice", "#pMrp", "#pSizes", "#pVisible", "#pVisualMode", "#pImg"].forEach(sel => {
+    $(sel).addEventListener("input", updateModalUI);
+    $(sel).addEventListener("change", updateModalUI);
+  });
+
+  $("#clearImgBtn").onclick = () => {
+    $("#pImg").value = "";
+    $("#pFile").value = "";
+    updateModalUI();
+  };
+
+  $("#pFile").onchange = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 600;
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        $("#pImg").value = canvas.toDataURL("image/jpeg", 0.82);
+        $("#pVisualMode").value = "img";
+        updateModalUI();
+        toast("Photo loaded");
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  };
+
+  $("#prodForm").onsubmit = e => {
+    e.preventDefault();
+    const editId = $("#editId").value;
+    const item = readModalProductDraft();
+
+    if (editId) {
+      const idx = PRODUCTS.findIndex(x => x.id === editId);
+      if (idx !== -1) PRODUCTS[idx] = item;
+      else PRODUCTS.push(item);
+    } else {
+      PRODUCTS.unshift(item);
+    }
+
+    if (commitProducts(editId ? "Product updated" : "Product added")) {
+      closeProductModal();
+    }
+  };
+
+  $("#exportJsBtn").onclick = () => {
+    const json = JSON.stringify(PRODUCTS, null, 2);
+    const content =
+`const LOGO = "assets/images/logo.jpg";
+const WA = ${JSON.stringify(WA)};
+const PRODUCTS_KEY = "bb-products";
+
+/* ===== DEFAULT PRODUCTS ===== */
+const DEFAULT_PRODUCTS = ${json};
+
+const REEL = ${JSON.stringify(REEL, null, 2)};
+
+const CATS = ${JSON.stringify(CATS, null, 2)};
+
+const CATEGORY_OPTIONS = ${JSON.stringify(CATEGORY_OPTIONS)};
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+  remove(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+
+function rs(n) { return "₹" + Number(n || 0).toLocaleString("en-IN"); }
+function esc(value) { return String(value ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+function getProducts() { const saved = store.get(PRODUCTS_KEY, null); return Array.isArray(saved) ? saved : DEFAULT_PRODUCTS.map(p => ({ ...p })); }
+function saveProducts(list) { return store.set(PRODUCTS_KEY, list); }
+function resetProducts() { store.remove(PRODUCTS_KEY); return DEFAULT_PRODUCTS.map(p => ({ ...p })); }
+function buildWhatsAppUrl(message) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(message); }
+function openWhatsApp(message) { const url = buildWhatsAppUrl(message); const win = window.open(url, "_blank", "noopener"); if (!win) window.location.href = url; }
+${art.toString()}
+${pic.toString()}
+`;
+
+    const blob = new Blob([content], { type: "application/javascript" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "products.js";
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast("Downloaded products.js");
+  };
+
+  let resetConfirmArmed = false;
+  let resetTimer = null;
+  $("#resetBtn").onclick = () => {
+    const btn = $("#resetBtn");
+    if (!resetConfirmArmed) {
+      resetConfirmArmed = true;
+      btn.textContent = "Tap again to Reset";
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        resetConfirmArmed = false;
+        btn.textContent = "Reset Defaults";
+      }, 3000);
+      return;
+    }
+    resetConfirmArmed = false;
+    clearTimeout(resetTimer);
+    btn.textContent = "Reset Defaults";
+    PRODUCTS = resetProducts();
+    renderDashboard();
+    toast("Default products restored");
+  };
+
+  function openAuthModal(open) {
+    $("#authModal").hidden = !open;
+    $("#authErr").hidden = true;
+    if (open) {
+      $("#newUser").value = getAuthRecord().user;
+      $("#curPass").value = "";
+      $("#newPass").value = "";
+      $("#confirmPass").value = "";
+      $("#curPass").focus();
+    }
+  }
+
+  $("#changeAuthBtn").onclick = () => openAuthModal(true);
+  $("#closeAuthModal").onclick = $("#cancelAuthBtn").onclick = () => openAuthModal(false);
+  $("#authModal").onclick = e => { if (e.target === $("#authModal")) openAuthModal(false); };
+
+  $("#authForm").onsubmit = e => {
+    e.preventDefault();
+    const auth = getAuthRecord();
+    const curPass = $("#curPass").value;
+    const newUser = $("#newUser").value.trim();
+    const newPass = $("#newPass").value;
+    const confirmPass = $("#confirmPass").value;
+    const errEl = $("#authErr");
+
+    if (hashCredentials(auth.user, curPass) !== auth.hash) {
+      errEl.textContent = "Current password is incorrect.";
+      errEl.hidden = false;
+      return;
+    }
+    if (!newUser) {
+      errEl.textContent = "Username cannot be empty.";
+      errEl.hidden = false;
+      return;
+    }
+    if (newPass !== confirmPass) {
+      errEl.textContent = "New passwords do not match.";
+      errEl.hidden = false;
+      return;
+    }
+
+    const newHash = hashCredentials(newUser, newPass);
+    store.set(AUTH_KEY, { user: newUser, hash: newHash });
+    setAuthenticated(Boolean(store.get(PERSIST_KEY, "")));
+    openAuthModal(false);
+    toast("Admin login updated");
+  };
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      closeProductModal();
+      openAuthModal(false);
+    }
+  });
+
+  let tt;
+  function toast(t, ms = 2200) {
+    const el = $("#toast");
+    el.textContent = t;
+    el.classList.add("on");
+    clearTimeout(tt);
+    tt = setTimeout(() => el.classList.remove("on"), ms);
+  }
+
+  syncView();
+})();
+</script>
+</body>
+</html>
